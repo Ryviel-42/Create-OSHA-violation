@@ -1,0 +1,47 @@
+
+modLoader="javafml" #mandatory
+
+loaderVersion="[1,)" #mandatory
+
+license="All Rights Reserved"
+
+[[mods]] #mandatory
+
+modId="createoshaviolation" #mandatory
+
+version="1.0.0" #mandatory
+
+displayName="Create: OSHA violation" #mandatory
+
+#authors=""
+
+description='''
+Example mod description.
+'''
+
+[[mixins]]
+config="createoshaviolation.mixins.json"
+
+#[[accessTransformers]]
+#file="META-INF/accesstransformer.cfg"
+
+[[dependencies.createoshaviolation]] #optional
+    modId="neoforge" #mandatory
+    type="required" #mandatory
+    versionRange="[21.1.268,)" #mandatory
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.createoshaviolation]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.createoshaviolation]]
+modId="create"
+type="required"
+versionRange="[6.0.10,6.1.0)"
+ordering="NONE"
+side="BOTH"

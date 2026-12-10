@@ -1,0 +1,14 @@
+{
+  "death.attack.press_bonk": "%1$s was pancaked by mechanical press",
+  "death.attack.press_compact": "%1$s got compacted into a flesh cube",
+  "death.attack.mixer_blend": "%1$s had their brains blended by mixer",
+  "death.attack.kindled_burn": "%1$s found out the floor is hot",
+  "death.attack.seething_burn": "%1$s found out the floor is very hot",
+  "death.attack.milled": "%1$s got ground to a pulp by millstone",
+  "death.attack.chute_fall": "%1$s fell down a chute",
+  "death.attack.waterwheel_drag": "%1$s got dragged under by waterwheel",
+  "death.attack.arm_grab": "%1$s got sorted by mechanical arm",
+  "death.attack.fan_blade": "%1$s got too close to the fan blades",
+  "death.attack.shaft_lathe": "%1$s got lathed to death by a fast spinning shaft",
+  "death.attack.cog_grind": "%1$s got mashed between fast spinning cogs"
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "createoshaviolation:kindled_burn",
+    "createoshaviolation:seething_burn",
+    "createoshaviolation:milled",
+    "createoshaviolation:chute_fall",
+    "createoshaviolation:shaft_lathe",
+    "createoshaviolation:cog_grind",
+    "createoshaviolation:fan_blade",
+    "createoshaviolation:arm_grab"
+  ]
+}
