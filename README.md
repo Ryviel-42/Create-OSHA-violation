@@ -1,25 +1,35 @@
+Idk if i did this right TwT
+here's a mod i made anyway :3
+enjoy
+Details:
+1.21.1 neoforge
+Create mod addon
+full list of deaths and ideas:
+(mechanical components)
+standing under a press - got pancaked by mechanical press [DONE]
+standing under a mixer - had their brains blended [DONE]
+standing on a hot blaze burner - found out the floor is hot [DONE] 
+standing on a seething blaze burner - found out the floor is very hot [DONE]
+standing on (any) waterwheel - got dragged under [DONE]
+standing on a millstone - got ground up [DONE]
+standing inside a basin with mechanical press on top - got compacted into a flesh cube [DONE]
+standing by the sucking side of a pump - got sucked in (Hard) (not needed) (tho have idea)
+standing in front of harvesters - got harvested (Hard)
+standing on a mechanical arm's belt or depot - got sorted [DONE]
+standing on a fan facing up - got cut by fan blades [DONE]
 
-Installation information
-=======
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+(kinetic relays)
+standing on a cog - got ground by cogs [DONE]
+standing on a chute - fell down a chute [DONE]
+standing on a fast shaft - got lathed to death [DONE]
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+(Addons)
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
-
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+Idea for improvement:
+chute only deals damage when u fall onto it
+arm takes you along when dragging you
+millstone makes u crawl
+only go down chutes which are not fan
+deal more damage based on speed
