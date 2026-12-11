@@ -25,22 +25,13 @@ public class MillstoneMixin {
         BlockPos pos = millstoneBlockEntity.getBlockPos();
         AABB aboveBurner = new AABB(pos.above());
         Level level = millstoneBlockEntity.getLevel();
-        List<Player> players = level.getEntitiesOfClass(
+        for (Player player : level.getEntitiesOfClass(
                 Player.class,
                 aboveBurner,
-                player -> player.isAlive()
-                        && !player.isSpectator()
-                        && player.onGround()
-        );
-        if (!players.isEmpty()){
-            for (Player player : level.getEntitiesOfClass(
-                    Player.class,
-                    aboveBurner,
-                    player -> player.isAlive() && !player.isSpectator()
-            )) {
-                if (Config.DO_MILLSTONE_DAMAGE.get()) {
-                    player.hurt(level.damageSources().source(AllDamageSources.MILLED), 2);
-                }
+                player -> player.isAlive() && !player.isSpectator()
+        )) {
+            if (Config.DO_MILLSTONE_DAMAGE.get()) {
+                player.hurt(level.damageSources().source(AllDamageSources.MILLED), 2);
             }
         }
     }

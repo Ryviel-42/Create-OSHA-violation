@@ -33,32 +33,25 @@ public abstract class MixerMixin {//Lol funny name
             BlockPos pos = mixerBlockEntity.getBlockPos();
             AABB areaUnderMixer = new AABB(pos.below()).deflate(0.125);
             Level level = mixerBlockEntity.getLevel();
-            List<Player> players = level.getEntitiesOfClass(
+            AABB ImpactArea = new AABB(mixerBlockEntity.getBlockPos().below());
+            for (Player player : level.getEntitiesOfClass(
                     Player.class,
-                    areaUnderMixer,
+                    ImpactArea,
                     player -> player.isAlive() && !player.isSpectator()
-            );
-            if (!players.isEmpty()){
-                AABB ImpactArea = new AABB(mixerBlockEntity.getBlockPos().below());
-                for (Player player : level.getEntitiesOfClass(
-                        Player.class,
-                        ImpactArea,
-                        player -> player.isAlive() && !player.isSpectator()
-                )) {
-                    //CreateOSHAviolation.LOGGER.info("Ding ding");
-                    //BLEND!
-                    if (!Config.DO_MIXER_DAMAGE.get()){
-                        return;
-                    }
-                    if (runningTicks >= 40) {
-                        runningTicks = 0;
-                    }
-                    if (runningTicks != 20) {
-                        runningTicks++;
-                    }
-                    player.hurt(level.damageSources().source(AllDamageSources.MIXER_BLEND),10);
-                    tickAudio();
+            )) {
+                //CreateOSHAviolation.LOGGER.info("Ding ding");
+                //BLEND!
+                if (!Config.DO_MIXER_DAMAGE.get()){
+                    return;
                 }
+                if (runningTicks >= 40) {
+                    runningTicks = 0;
+                }
+                if (runningTicks != 20) {
+                    runningTicks++;
+                }
+                player.hurt(level.damageSources().source(AllDamageSources.MIXER_BLEND),10);
+                tickAudio();
             }
         }
     }

@@ -30,37 +30,27 @@ public class BlazeBurnerMixin {
         BlockPos pos = burnerBlockEntity.getBlockPos();
         AABB aboveBurner = new AABB(pos.above());
         Level level = burnerBlockEntity.getLevel();
-        List<Player> players = level.getEntitiesOfClass(
+        if (!Config.DO_BURNER_DAMAGE.get())return;
+        for (Player player : level.getEntitiesOfClass(
                 Player.class,
                 aboveBurner,
-                player -> player.isAlive()
-                        && !player.isSpectator()
-                        && player.onGround()
-        );
-        if (!players.isEmpty() && Config.DO_BURNER_DAMAGE.get()){
-            for (Player player : level.getEntitiesOfClass(
-                    Player.class,
-                    aboveBurner,
-                    player -> player.isAlive() && !player.isSpectator()
-            )) {
-                //check for frost walker
-                var frostWalker = level.registryAccess()
-                        .lookupOrThrow(Registries.ENCHANTMENT)
-                        .getOrThrow(Enchantments.FROST_WALKER);
-                boolean hasFrostWalker = EnchantmentHelper.getItemEnchantmentLevel(
-                        frostWalker,
-                        player.getItemBySlot(EquipmentSlot.FEET)
-                ) > 0;
-                //CreateOSHAviolation.LOGGER.info("{}",burnerBlockEntity.getHeatLevelFromBlock());
-                //if (burnerBlockEntity.getHeatLevelFromBlock())
-                if (burnerBlockEntity.getHeatLevelFromBlock() == BlazeBurnerBlock.HeatLevel.KINDLED
-                        || burnerBlockEntity.getHeatLevelFromBlock() == BlazeBurnerBlock.HeatLevel.FADING){
-                    if (!hasFrostWalker){
-                        player.hurt(level.damageSources().source(AllDamageSources.KINDLED_BURNER_BURN),2);
-                    }
-                } else if (burnerBlockEntity.getHeatLevelFromBlock() == BlazeBurnerBlock.HeatLevel.SEETHING){
-                    player.hurt(level.damageSources().source(AllDamageSources.SEETHING_BURNER_BURN),4);
-                } //Why does it fling player, figure out later
+                player -> player.isAlive() && !player.isSpectator() && player.onGround()
+        )) {
+            //check for frost walker
+            var frostWalker = level.registryAccess()
+                    .lookupOrThrow(Registries.ENCHANTMENT)
+                    .getOrThrow(Enchantments.FROST_WALKER);
+            boolean hasFrostWalker = EnchantmentHelper.getItemEnchantmentLevel(
+                    frostWalker,
+                    player.getItemBySlot(EquipmentSlot.FEET)
+            ) > 0;
+            if (burnerBlockEntity.getHeatLevelFromBlock() == BlazeBurnerBlock.HeatLevel.KINDLED
+                    || burnerBlockEntity.getHeatLevelFromBlock() == BlazeBurnerBlock.HeatLevel.FADING){
+                if (!hasFrostWalker){
+                    player.hurt(level.damageSources().source(AllDamageSources.KINDLED_BURNER_BURN),2);
+                }
+            } else if (burnerBlockEntity.getHeatLevelFromBlock() == BlazeBurnerBlock.HeatLevel.SEETHING){
+                player.hurt(level.damageSources().source(AllDamageSources.SEETHING_BURNER_BURN),4);
             }
         }
     }
