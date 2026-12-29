@@ -8,7 +8,9 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -25,32 +27,36 @@ import java.util.List;
 public class BlazeBurnerMixin {
     @Inject(method = "tick", at = @At("HEAD"))
     private void oshaviolations$burnPlayer(CallbackInfo ci){
+        if (!Config.DO_BURNER_DAMAGE.get())return;
         BlazeBurnerBlockEntity burnerBlockEntity = (BlazeBurnerBlockEntity) (Object) this;
         //FIND THE PLAYER
         BlockPos pos = burnerBlockEntity.getBlockPos();
         AABB aboveBurner = new AABB(pos.above());
         Level level = burnerBlockEntity.getLevel();
-        if (!Config.DO_BURNER_DAMAGE.get())return;
-        for (Player player : level.getEntitiesOfClass(
-                Player.class,
+        for (Entity entity : level.getEntitiesOfClass(
+                Entity.class,
                 aboveBurner,
-                player -> player.isAlive() && !player.isSpectator() && player.onGround()
+                entity -> entity.isAlive() && entity.onGround()
+                        && (!(entity instanceof Player player) || !player.isSpectator())
         )) {
             //check for frost walker
             var frostWalker = level.registryAccess()
                     .lookupOrThrow(Registries.ENCHANTMENT)
                     .getOrThrow(Enchantments.FROST_WALKER);
-            boolean hasFrostWalker = EnchantmentHelper.getItemEnchantmentLevel(
-                    frostWalker,
-                    player.getItemBySlot(EquipmentSlot.FEET)
-            ) > 0;
+            boolean hasFrostWalker = false;
+            if (entity instanceof LivingEntity livingEntity) {
+                hasFrostWalker = EnchantmentHelper.getItemEnchantmentLevel(
+                        frostWalker,
+                        livingEntity.getItemBySlot(EquipmentSlot.FEET)
+                ) > 0;
+            }
             if (burnerBlockEntity.getHeatLevelFromBlock() == BlazeBurnerBlock.HeatLevel.KINDLED
                     || burnerBlockEntity.getHeatLevelFromBlock() == BlazeBurnerBlock.HeatLevel.FADING){
                 if (!hasFrostWalker){
-                    player.hurt(level.damageSources().source(AllDamageSources.KINDLED_BURNER_BURN),2);
+                    entity.hurt(level.damageSources().source(AllDamageSources.KINDLED_BURNER_BURN),2);
                 }
             } else if (burnerBlockEntity.getHeatLevelFromBlock() == BlazeBurnerBlock.HeatLevel.SEETHING){
-                player.hurt(level.damageSources().source(AllDamageSources.SEETHING_BURNER_BURN),4);
+                entity.hurt(level.damageSources().source(AllDamageSources.SEETHING_BURNER_BURN),4);
             }
         }
     }

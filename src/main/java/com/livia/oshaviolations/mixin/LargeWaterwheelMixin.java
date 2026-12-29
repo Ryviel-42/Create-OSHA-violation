@@ -6,6 +6,7 @@ import com.simibubi.create.content.kinetics.waterwheel.WaterWheelStructuralBlock
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -27,13 +28,13 @@ public abstract class LargeWaterwheelMixin {
 
         AABB areaAroundWheel = new AABB(pPos).inflate(0.125);
 
-        for (Player player : pLevel.getEntitiesOfClass(
-                Player.class,
+        for (LivingEntity livingEntity : pLevel.getEntitiesOfClass(
+                LivingEntity.class,
                 areaAroundWheel,
                 p -> p.isAlive() && !p.isSpectator()
         )) {
             //CreateOSHAviolation.LOGGER.info("I did something");
-            player.hurt(pLevel.damageSources().source(AllDamageSources.WATERWHEEL_DRAG),6);
+            livingEntity.hurt(pLevel.damageSources().source(AllDamageSources.WATERWHEEL_DRAG),6);
         }
 
     }

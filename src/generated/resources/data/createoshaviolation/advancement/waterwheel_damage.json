@@ -1,0 +1,38 @@
+{
+  "parent": "createoshaviolation:root",
+  "criteria": {
+    "waterwheel_damage": {
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "expected": true,
+                "id": "createoshaviolation:waterwheel"
+              }
+            ]
+          }
+        }
+      },
+      "trigger": "minecraft:entity_hurt_player"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oshaviolation.waterwheel_damage.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create:water_wheel"
+    },
+    "title": {
+      "translate": "advancements.oshaviolation.waterwheel_damage.title"
+    }
+  },
+  "requirements": [
+    [
+      "waterwheel_damage"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

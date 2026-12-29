@@ -1,0 +1,38 @@
+{
+  "parent": "createoshaviolation:root",
+  "criteria": {
+    "harvester_damage": {
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "expected": true,
+                "id": "createoshaviolation:harvester"
+              }
+            ]
+          }
+        }
+      },
+      "trigger": "minecraft:entity_hurt_player"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oshaviolation.harvester_damage.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create:mechanical_harvester"
+    },
+    "title": {
+      "translate": "advancements.oshaviolation.harvester_damage.title"
+    }
+  },
+  "requirements": [
+    [
+      "harvester_damage"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

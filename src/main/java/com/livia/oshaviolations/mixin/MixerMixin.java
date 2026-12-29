@@ -2,9 +2,9 @@ package com.livia.oshaviolations.mixin;
 
 import com.livia.oshaviolations.AllDamageSources;
 import com.livia.oshaviolations.Config;
-import com.livia.oshaviolations.CreateOSHAviolation;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -13,8 +13,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.List;
 
 @Mixin(MechanicalMixerBlockEntity.class)
 public abstract class MixerMixin {//Lol funny name
@@ -26,32 +24,28 @@ public abstract class MixerMixin {//Lol funny name
 
     @Inject(method = "tick", at = @At("HEAD"))
     private void oshaviolations$damagePlayer(CallbackInfo ci){
+        if (!Config.DO_MIXER_DAMAGE.get())return;
         MechanicalMixerBlockEntity mixerBlockEntity = (MechanicalMixerBlockEntity) (Object) this;
         //CreateOSHAviolation.LOGGER.info("{}",mixerBlockEntity.isSpeedRequirementFulfilled());
         if (mixerBlockEntity.isSpeedRequirementFulfilled()){
             //find players under and deal damage
             BlockPos pos = mixerBlockEntity.getBlockPos();
-            AABB areaUnderMixer = new AABB(pos.below()).deflate(0.125);
             Level level = mixerBlockEntity.getLevel();
             AABB ImpactArea = new AABB(mixerBlockEntity.getBlockPos().below());
-            for (Player player : level.getEntitiesOfClass(
-                    Player.class,
+            for (LivingEntity livingEntity : level.getEntitiesOfClass(
+                    LivingEntity.class,
                     ImpactArea,
-                    player -> player.isAlive() && !player.isSpectator()
+                    livingEntity -> livingEntity.isAlive() && !livingEntity.isSpectator()
             )) {
                 //CreateOSHAviolation.LOGGER.info("Ding ding");
                 //BLEND!
-                if (!Config.DO_MIXER_DAMAGE.get()){
-                    return;
-                }
                 if (runningTicks >= 40) {
                     runningTicks = 0;
                 }
                 if (runningTicks != 20) {
                     runningTicks++;
                 }
-                player.hurt(level.damageSources().source(AllDamageSources.MIXER_BLEND),10);
-                tickAudio();
+                livingEntity.hurt(level.damageSources().source(AllDamageSources.MIXER_BLEND),AllDamageSources.RpmBasedDamage((int)mixerBlockEntity.getSpeed(),10));//10 b
             }
         }
     }

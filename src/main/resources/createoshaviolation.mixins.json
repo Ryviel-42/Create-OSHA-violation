@@ -12,7 +12,12 @@
     "LargeWaterwheelMixin",
     "MechanicalArmDamageMixin",
     "FanMixin",
-    "CollisionMixin"
+    "CollisionMixin",
+    "FluidPropagatorMixin",
+    "KineticMixin",
+    "TankMixin",
+    "HarvesterMovementMixin",
+    "PipeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

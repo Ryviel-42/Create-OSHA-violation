@@ -1,0 +1,17 @@
+{
+  "values": [
+    "create:cogwheel",
+    "create:large_cogwheel",
+    "create:mechanical_mixer",
+    "create:speedometer",
+    "create:windmill_bearing",
+    "create:mechanical_bearing",
+    "create:clockwork_bearing",
+    "create:rope_pulley",
+    "create:elevator_pulley",
+    "create:mechanical_drill",
+    "create:mechanical_saw",
+    "create:deployer",
+    "create:mechanical_crafter"
+  ]
+}

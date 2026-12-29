@@ -1,11 +1,14 @@
 package com.livia.oshaviolations.mixin;
 
 import com.livia.oshaviolations.AllDamageSources;
+import com.livia.oshaviolations.AllItems;
 import com.livia.oshaviolations.Config;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -29,17 +32,16 @@ public abstract class MechanicalArmDamageMixin {
             shift = At.Shift.BEFORE))
     private void oshaviolation$collectplayer(CallbackInfo ci, @Local ArmInteractionPoint armInteractionPoint,@Local(ordinal = 2)int i){
         ArmBlockEntity mechanicalarm = (ArmBlockEntity)(Object)this;
-        //CreateOSHAviolation.LOGGER.info("{}",armInteractionPoint.getPos());
+        if (!Config.DO_ARM_DAMAGE.get())return;
         Level level = mechanicalarm.getLevel();
         AABB playerPos = new AABB(armInteractionPoint.getPos());
-        for (Player player : level.getEntitiesOfClass(
-                Player.class,
+        for (LivingEntity livingEntity : level.getEntitiesOfClass(
+                LivingEntity.class,
                 playerPos,
-                player -> player.isAlive() && !player.isSpectator()
+                livingEntity -> livingEntity.isAlive() && !livingEntity.isSpectator()
         )){
-            if (Config.DO_ARM_DAMAGE.get()){
-                selectIndex(true,i);
-            }
+            if (livingEntity.getItemBySlot(EquipmentSlot.CHEST).getItem() == AllItems.HI_VIS.get())return;
+            selectIndex(true,i);
         }
     }
 
@@ -49,18 +51,17 @@ public abstract class MechanicalArmDamageMixin {
     @Inject(method = "collectItem", at = @At("HEAD"))
     private void oshaviolation$dodamage(CallbackInfo ci){
         ArmBlockEntity armBlockEntity = (ArmBlockEntity) (Object)this;
+        if (!Config.DO_ARM_DAMAGE.get())return;
         ArmInteractionPoint armInteractionPoint = getTargetedInteractionPoint();
         BlockPos position = armInteractionPoint.getPos();
         Level level = armBlockEntity.getLevel();
         AABB interactionPointPos = new AABB(position);
-        for (Player player : level.getEntitiesOfClass(
-                Player.class,
+        for (LivingEntity livingEntity : level.getEntitiesOfClass(
+                LivingEntity.class,
                 interactionPointPos,
-                player -> player.isAlive() && !player.isSpectator()
+                livingEntity -> livingEntity.isAlive() && !livingEntity.isSpectator()
         )){
-            if (Config.DO_ARM_DAMAGE.get()){
-                player.hurt(level.damageSources().source(AllDamageSources.ARM_GRAB),30);
-            }
+            livingEntity.hurt(level.damageSources().source(AllDamageSources.ARM_GRAB),AllDamageSources.RpmBasedDamage((int)armBlockEntity.getSpeed(),30));//30
         }
     }
 }

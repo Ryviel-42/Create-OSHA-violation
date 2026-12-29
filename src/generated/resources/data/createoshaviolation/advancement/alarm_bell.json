@@ -1,0 +1,33 @@
+{
+  "parent": "createoshaviolation:root",
+  "criteria": {
+    "alarm_bell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "createoshaviolation:alarm_bell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oshaviolation.alarm_bell.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "createoshaviolation:alarm_bell"
+    },
+    "title": {
+      "translate": "advancements.oshaviolation.alarm_bell.title"
+    }
+  },
+  "requirements": [
+    [
+      "alarm_bell"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

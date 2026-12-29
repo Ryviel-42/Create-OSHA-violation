@@ -2,12 +2,15 @@ package com.livia.oshaviolations.mixin;
 
 import com.livia.oshaviolations.AllDamageSources;
 import com.livia.oshaviolations.Config;
+import com.mojang.datafixers.TypeRewriteRule;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -15,24 +18,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.List;
 
 @Mixin(MillstoneBlockEntity.class)
-public class MillstoneMixin {
+public abstract class MillstoneMixin {
     @Inject(method = "tick", at = @At("HEAD"))
     private void oshaviolation$millstonePlayer(CallbackInfo ci){
         MillstoneBlockEntity millstoneBlockEntity = (MillstoneBlockEntity) (Object) this;
-        if (millstoneBlockEntity.getSpeed() == 0){
-            return;
-        }
+        if (millstoneBlockEntity.getSpeed() == 0 || !Config.DO_MILLSTONE_DAMAGE.get()) return;
         BlockPos pos = millstoneBlockEntity.getBlockPos();
         AABB aboveBurner = new AABB(pos.above());
         Level level = millstoneBlockEntity.getLevel();
-        for (Player player : level.getEntitiesOfClass(
-                Player.class,
+        for (LivingEntity livingEntity : level.getEntitiesOfClass(
+                LivingEntity.class,
                 aboveBurner,
-                player -> player.isAlive() && !player.isSpectator()
+                livingEntity -> livingEntity.isAlive() && !livingEntity.isSpectator()
         )) {
-            if (Config.DO_MILLSTONE_DAMAGE.get()) {
-                player.hurt(level.damageSources().source(AllDamageSources.MILLED), 2);
-            }
+            livingEntity.hurt(level.damageSources().source(AllDamageSources.MILLED), AllDamageSources.RpmBasedDamage((int)millstoneBlockEntity.getSpeed(),2));//2
         }
     }
 }

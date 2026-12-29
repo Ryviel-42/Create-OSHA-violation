@@ -1,0 +1,38 @@
+{
+  "parent": "createoshaviolation:root",
+  "criteria": {
+    "kindled_burn": {
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "expected": true,
+                "id": "createoshaviolation:kindled_blaze"
+              }
+            ]
+          }
+        }
+      },
+      "trigger": "minecraft:entity_hurt_player"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oshaviolation.kindled_burn.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create:blaze_burner"
+    },
+    "title": {
+      "translate": "advancements.oshaviolation.kindled_burn.title"
+    }
+  },
+  "requirements": [
+    [
+      "kindled_burn"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "createoshaviolation:alarm_bell",
+  "criteria": {
+    "sprinkler": {
+      "conditions": {
+        "items": [
+          {
+            "items": "createoshaviolation:sprinkler"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oshaviolation.sprinkler.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "createoshaviolation:sprinkler"
+    },
+    "title": {
+      "translate": "advancements.oshaviolation.sprinkler.title"
+    }
+  },
+  "requirements": [
+    [
+      "sprinkler"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

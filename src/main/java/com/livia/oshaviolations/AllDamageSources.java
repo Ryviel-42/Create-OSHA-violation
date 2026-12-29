@@ -6,6 +6,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageType;
 
 public class AllDamageSources {
+    public static int RpmBasedDamage(int RPM, int baseDamage){
+        if (!Config.SPEED_DAMAGE_MULTIPLIER.get()) return baseDamage;
+        RPM = Math.abs(RPM);//Make sure its positive
+        int damage = (int) Math.round(baseDamage*(Math.pow(2,0.017*RPM)-1)/10)+1;//just so it always deals damage <3
+        return damage;
+    }
     public static final ResourceKey<DamageType> PRESS_BONK =
             ResourceKey.create(
                     Registries.DAMAGE_TYPE,
@@ -76,5 +82,29 @@ public class AllDamageSources {
             ResourceKey.create(
                     Registries.DAMAGE_TYPE,
                     ResourceLocation.fromNamespaceAndPath("createoshaviolation","shaft_lathe")
+            );
+
+    public static final ResourceKey<DamageType> HOT_PIPE =
+            ResourceKey.create(
+                    Registries.DAMAGE_TYPE,
+                    ResourceLocation.fromNamespaceAndPath("createoshaviolation","hot_pipe")
+            );
+
+    public static final ResourceKey<DamageType> HOT_ENGINE =
+            ResourceKey.create(
+                    Registries.DAMAGE_TYPE,
+                    ResourceLocation.fromNamespaceAndPath("createoshaviolation","hot_boiler")
+            );
+
+    public static final ResourceKey<DamageType> HARVESTER =
+            ResourceKey.create(
+                    Registries.DAMAGE_TYPE,
+                    ResourceLocation.fromNamespaceAndPath("createoshaviolation","harvester")
+            );
+
+    public static final ResourceKey<DamageType> DELTA_P =
+            ResourceKey.create(
+                    Registries.DAMAGE_TYPE,
+                    ResourceLocation.fromNamespaceAndPath("createoshaviolation","delta_p")
             );
 }

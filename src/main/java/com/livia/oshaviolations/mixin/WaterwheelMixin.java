@@ -2,18 +2,17 @@ package com.livia.oshaviolations.mixin;
 
 import com.livia.oshaviolations.AllDamageSources;
 import com.livia.oshaviolations.Config;
-import com.livia.oshaviolations.CreateOSHAviolation;
 import com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlockEntity;
 import com.simibubi.create.content.kinetics.waterwheel.WaterWheelStructuralBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.gen.Invoker;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -25,23 +24,20 @@ public abstract class WaterwheelMixin {
 
     @Inject(method = "lazyTick", at = @At("HEAD")) //Lazytick ticks enough not to be a worry
     private void oshaviolation$playerDamage(CallbackInfo ci){
-        //CreateOSHAviolation.LOGGER.info("WATERWHEELTICKED");
         WaterWheelBlockEntity wheelBlockEntity = (WaterWheelBlockEntity) (Object) this;
+        if (Config.DO_WATERWHEEL_DAMAGE.get() && wheelBlockEntity.flowScore == 0) return;
         wheelBlockEntity.setLazyTickRate(10);
         Level level = wheelBlockEntity.getLevel();
         BlockPos pos = wheelBlockEntity.getBlockPos();
         AABB touchingWheel = new AABB(pos).inflate(0.1f);
         //CreateOSHAviolation.LOGGER.info("{}",wheelBlockEntity.flowScore);
-        for (Player player : level.getEntitiesOfClass(
-                Player.class,
+        for (LivingEntity livingEntity : level.getEntitiesOfClass(
+                LivingEntity.class,
                 touchingWheel,
-                player -> player.isAlive() && !player.isSpectator()
+                livingEntity -> livingEntity.isAlive() && !livingEntity.isSpectator()
         )) {
-            if (Config.DO_WATERWHEEL_DAMAGE.get() && wheelBlockEntity.flowScore != 0){
-                if (1 == getSize()) {
-                    player.hurt(level.damageSources().source(AllDamageSources.WATERWHEEL_DRAG),4);
-                    //CreateOSHAviolation.LOGGER.info("ping");
-                }
+            if (1 == getSize()) {
+                livingEntity.hurt(level.damageSources().source(AllDamageSources.WATERWHEEL_DRAG),4);
             }
         }
         if (getSize() != 1) {

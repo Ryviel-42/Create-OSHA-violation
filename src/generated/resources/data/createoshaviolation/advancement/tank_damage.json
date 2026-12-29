@@ -1,0 +1,38 @@
+{
+  "parent": "createoshaviolation:root",
+  "criteria": {
+    "tank_damage": {
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "expected": true,
+                "id": "createoshaviolation:tank"
+              }
+            ]
+          }
+        }
+      },
+      "trigger": "minecraft:entity_hurt_player"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oshaviolation.tank_damage.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create:fluid_tank"
+    },
+    "title": {
+      "translate": "advancements.oshaviolation.tank_damage.title"
+    }
+  },
+  "requirements": [
+    [
+      "tank_damage"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

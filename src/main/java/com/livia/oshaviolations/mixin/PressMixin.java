@@ -1,12 +1,17 @@
 package com.livia.oshaviolations.mixin;
 
 import com.livia.oshaviolations.AllDamageSources;
+import com.livia.oshaviolations.AllItems;
 import com.livia.oshaviolations.Config;
 import com.simibubi.create.content.kinetics.press.PressingBehaviour;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -23,6 +28,9 @@ public abstract class PressMixin { //Mixins are hell
     @Shadow
     public abstract boolean onBasin();
 
+    @Shadow
+    public PressingBehaviour.PressingBehaviourSpecifics specifics;
+
     @Inject(method = "tick", at = @At(
                 value = "INVOKE",
                 target = "Lcom/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour;get",
@@ -37,20 +45,19 @@ public abstract class PressMixin { //Mixins are hell
             return;
         }
         BlockPos pos = behaviour.getPos();
-        AABB areaUnderPress = new AABB(pos.below()).deflate(0.125);
+        AABB areaUnderPress = new AABB(pos).move(new Vec3(0,-0.4,0)).deflate(0.1);
 
-        List<Player> players = level.getEntitiesOfClass(
-                Player.class,
+        List<LivingEntity> livingEntities = level.getEntitiesOfClass(
+                LivingEntity.class,
                 areaUnderPress,
                 player -> player.isAlive() && !player.isSpectator()
         );
 
-        if (!players.isEmpty() && Config.DO_PRESS_DAMAGE.get()){
+        if (!livingEntities.isEmpty() && Config.DO_PRESS_DAMAGE.get()){
             start(PressingBehaviour.Mode.WORLD);
             ci.cancel();
         }
     }
-    //add injections to apply to belt and basin presses
 
     @Inject(method = "applyInWorld", at = @At("HEAD"))
     private void oshaviolations$damagePlayer(CallbackInfo ci){
@@ -63,17 +70,21 @@ public abstract class PressMixin { //Mixins are hell
             return;
         }
 
-        AABB impactArea = new AABB(behaviour.getPos().below());
-        for (Player player : level.getEntitiesOfClass(
-                Player.class,
+        AABB impactArea = new AABB(behaviour.getPos().below()).deflate(0.75);
+        for (LivingEntity livingEntity : level.getEntitiesOfClass(
+                LivingEntity.class,
                 impactArea,
-                player -> player.isAlive() && !player.isSpectator()
+                livingEntity -> livingEntity.isAlive() && !livingEntity.isSpectator()
         )) {
-            if (!onBasin()) {
-                player.hurt(level.damageSources().source(AllDamageSources.PRESS_BONK), 30.0f);
+            if (livingEntity.getItemBySlot(EquipmentSlot.HEAD).getItem() == AllItems.HARD_HAT.get()){
+                ItemStack hardHat = livingEntity.getItemBySlot(EquipmentSlot.HEAD);
+                hardHat.hurtAndBreak(20,livingEntity,EquipmentSlot.HEAD);//break the hard hat
+            } else if (!onBasin()) {
+                livingEntity.hurt(level.damageSources().source(AllDamageSources.PRESS_BONK), AllDamageSources.RpmBasedDamage((int) specifics.getKineticSpeed(),30));
             } else {
-                player.hurt(level.damageSources().source(AllDamageSources.PRESS_COMPACT), 40.0f);
+                livingEntity.hurt(level.damageSources().source(AllDamageSources.PRESS_COMPACT), AllDamageSources.RpmBasedDamage((int) specifics.getKineticSpeed(),30));
             }
+            
         }
     }
 }

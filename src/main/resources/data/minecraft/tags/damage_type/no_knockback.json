@@ -8,6 +8,8 @@
     "createoshaviolation:shaft_lathe",
     "createoshaviolation:cog_grind",
     "createoshaviolation:fan_blade",
-    "createoshaviolation:arm_grab"
+    "createoshaviolation:arm_grab",
+    "createoshaviolation:hot_pipe",
+    "createoshaviolation:delta_p"
   ]
 }

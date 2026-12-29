@@ -1,0 +1,212 @@
+{
+  "variants": {
+    "facing=down,powered=false,toggle_mode=false,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 180
+    },
+    "facing=down,powered=false,toggle_mode=false,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 180
+    },
+    "facing=down,powered=false,toggle_mode=true,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 180
+    },
+    "facing=down,powered=false,toggle_mode=true,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 180
+    },
+    "facing=down,powered=true,toggle_mode=false,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 180
+    },
+    "facing=down,powered=true,toggle_mode=false,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 180
+    },
+    "facing=down,powered=true,toggle_mode=true,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 180
+    },
+    "facing=down,powered=true,toggle_mode=true,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 180
+    },
+    "facing=east,powered=false,toggle_mode=false,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,powered=false,toggle_mode=false,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,powered=false,toggle_mode=true,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,powered=false,toggle_mode=true,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,powered=true,toggle_mode=false,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,powered=true,toggle_mode=false,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,powered=true,toggle_mode=true,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,powered=true,toggle_mode=true,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north,powered=false,toggle_mode=false,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90
+    },
+    "facing=north,powered=false,toggle_mode=false,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90
+    },
+    "facing=north,powered=false,toggle_mode=true,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90
+    },
+    "facing=north,powered=false,toggle_mode=true,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90
+    },
+    "facing=north,powered=true,toggle_mode=false,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90
+    },
+    "facing=north,powered=true,toggle_mode=false,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90
+    },
+    "facing=north,powered=true,toggle_mode=true,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90
+    },
+    "facing=north,powered=true,toggle_mode=true,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90
+    },
+    "facing=south,powered=false,toggle_mode=false,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,powered=false,toggle_mode=false,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,powered=false,toggle_mode=true,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,powered=false,toggle_mode=true,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,powered=true,toggle_mode=false,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,powered=true,toggle_mode=false,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,powered=true,toggle_mode=true,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,powered=true,toggle_mode=true,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,powered=false,toggle_mode=false,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell"
+    },
+    "facing=up,powered=false,toggle_mode=false,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell"
+    },
+    "facing=up,powered=false,toggle_mode=true,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell"
+    },
+    "facing=up,powered=false,toggle_mode=true,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell"
+    },
+    "facing=up,powered=true,toggle_mode=false,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell"
+    },
+    "facing=up,powered=true,toggle_mode=false,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell"
+    },
+    "facing=up,powered=true,toggle_mode=true,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell"
+    },
+    "facing=up,powered=true,toggle_mode=true,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell"
+    },
+    "facing=west,powered=false,toggle_mode=false,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,powered=false,toggle_mode=false,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,powered=false,toggle_mode=true,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,powered=false,toggle_mode=true,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,powered=true,toggle_mode=false,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,powered=true,toggle_mode=false,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,powered=true,toggle_mode=true,waterlogged=false": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,powered=true,toggle_mode=true,waterlogged=true": {
+      "model": "createoshaviolation:block/alarm_bell",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

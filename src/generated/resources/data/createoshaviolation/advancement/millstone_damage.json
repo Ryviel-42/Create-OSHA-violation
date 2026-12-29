@@ -1,0 +1,38 @@
+{
+  "parent": "createoshaviolation:root",
+  "criteria": {
+    "millstone_damage": {
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "expected": true,
+                "id": "createoshaviolation:millstone"
+              }
+            ]
+          }
+        }
+      },
+      "trigger": "minecraft:entity_hurt_player"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oshaviolation.millstone_damage.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create:millstone"
+    },
+    "title": {
+      "translate": "advancements.oshaviolation.millstone_damage.title"
+    }
+  },
+  "requirements": [
+    [
+      "millstone_damage"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

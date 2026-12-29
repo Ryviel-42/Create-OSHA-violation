@@ -1,0 +1,38 @@
+{
+  "parent": "createoshaviolation:kindled_burn",
+  "criteria": {
+    "seething_burn": {
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "expected": true,
+                "id": "createoshaviolation:seething_blaze"
+              }
+            ]
+          }
+        }
+      },
+      "trigger": "minecraft:entity_hurt_player"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oshaviolation.seething_burn.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create:blaze_cake"
+    },
+    "title": {
+      "translate": "advancements.oshaviolation.seething_burn.title"
+    }
+  },
+  "requirements": [
+    [
+      "seething_burn"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

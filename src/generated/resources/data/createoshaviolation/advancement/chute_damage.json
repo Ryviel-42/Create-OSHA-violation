@@ -1,0 +1,38 @@
+{
+  "parent": "createoshaviolation:root",
+  "criteria": {
+    "chute_damage": {
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "expected": true,
+                "id": "createoshaviolation:chute"
+              }
+            ]
+          }
+        }
+      },
+      "trigger": "minecraft:entity_hurt_player"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oshaviolation.chute_damage.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create:chute"
+    },
+    "title": {
+      "translate": "advancements.oshaviolation.chute_damage.title"
+    }
+  },
+  "requirements": [
+    [
+      "chute_damage"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

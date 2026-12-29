@@ -1,0 +1,38 @@
+{
+  "parent": "createoshaviolation:root",
+  "criteria": {
+    "pipe_damage": {
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "expected": true,
+                "id": "createoshaviolation:pipe"
+              }
+            ]
+          }
+        }
+      },
+      "trigger": "minecraft:entity_hurt_player"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oshaviolation.pipe_damage.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create:fluid_pipe"
+    },
+    "title": {
+      "translate": "advancements.oshaviolation.pipe_damage.title"
+    }
+  },
+  "requirements": [
+    [
+      "pipe_damage"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

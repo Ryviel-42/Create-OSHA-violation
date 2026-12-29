@@ -1,0 +1,38 @@
+{
+  "parent": "createoshaviolation:root",
+  "criteria": {
+    "fan_damage": {
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "expected": true,
+                "id": "createoshaviolation:fan"
+              }
+            ]
+          }
+        }
+      },
+      "trigger": "minecraft:entity_hurt_player"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.oshaviolation.fan_damage.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create:encased_fan"
+    },
+    "title": {
+      "translate": "advancements.oshaviolation.fan_damage.title"
+    }
+  },
+  "requirements": [
+    [
+      "fan_damage"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
