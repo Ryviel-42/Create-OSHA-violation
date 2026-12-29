@@ -1,0 +1,11 @@
+DISCLAIMER:
+AI assistance was used for development of this mod
+This is how it was used:
+When there was an error that I didnt understand
+When I didnt know how to solve a problem or achieve something
+This is how it was not used:
+To write any code, all code was typed by hand, never copy pasted, nor directly written by AI
+It was not used to generate any assets (like there are any)
+It was not used to make the death messages (I enjoyed making them)
+
+I made this addon as a learning experience and as a fun project and hope you enjoy it too.
