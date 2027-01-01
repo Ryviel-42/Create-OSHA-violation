@@ -3,10 +3,10 @@ package com.livia.oshaviolations;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.material.Fluid;
 
 public class AllTags {
     public static final TagKey<Block> SHEARS_ON_OVERSTRESS =
@@ -46,4 +46,7 @@ public class AllTags {
             TagKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(CreateOSHAviolation.MODID, "pipe"));
     public static final TagKey<DamageType> TANK_DAMAGE =
             TagKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(CreateOSHAviolation.MODID, "tank"));
+
+    public static final TagKey<Fluid> HOT_FLUID =
+            TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath(CreateOSHAviolation.MODID,"hot_fluids"));
 }
