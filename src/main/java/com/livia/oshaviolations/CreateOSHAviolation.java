@@ -8,6 +8,7 @@ import net.minecraft.data.PackOutput;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import org.slf4j.Logger;
@@ -18,6 +19,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
 
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 @Mod(CreateOSHAviolation.MODID)
@@ -69,6 +71,13 @@ public class CreateOSHAviolation {
                 event.includeServer(),
                 new OSHADamageTagsProvider(output,registries,existingFileHelper)
         );
+
+        generator.addProvider(
+                event.includeServer(),
+                new DatapackBuiltinEntriesProvider(output, event.getLookupProvider(), OSHAEnchantmentProvider.createBuilder(), Set.of(CreateOSHAviolation.MODID))
+        );
+
+
     }
 
 

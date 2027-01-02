@@ -79,5 +79,7 @@
   "advancements.oshaviolation.alarm_bell.title": "DING DING DING",
   "advancements.oshaviolation.alarm_bell.description": "Obtain an alarm bell",
   "advancements.oshaviolation.sprinkler.title": "Bit wet isn't it?",
-  "advancements.oshaviolation.sprinkler.description": "Obtain a sprinkler"
+  "advancements.oshaviolation.sprinkler.description": "Obtain a sprinkler",
+  "enchantment.oshaviolation.toecaps": "Toecaps",
+  "enchantment.oshaviolation.visibility": "Visibility"
 }
